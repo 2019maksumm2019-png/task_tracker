@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+    {% if task %}
+    <h1>Task {{ task.title }}</h1><p>
+    {% else %}
+    <h1>Create Task</h1>
+    {% endif %}
+    <h1>Create Task</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+
+{% endblock %}

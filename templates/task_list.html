@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Task List</h1>
+<a href="{% url 'task_create' %}" class="btn btn-primary mb-3">Create New Task</a>
+<div class="list-group">
+    {% for task in tasks %}
+    <a href="{% url 'task_detail' task.pk %}" class="list-group-item list-group-item-action">{{ task.title }}</a>
+    {% endfor %}
+</div>
+{% endblock %}
