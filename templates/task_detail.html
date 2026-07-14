@@ -8,5 +8,6 @@
     <p>Priority: {{ task.priority }}</p>
     <p>Deadline: {{ task.deadline }}</p>
     <p>{{ task.description }}</p>
+    
     <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit</a>
 {% endblock %}

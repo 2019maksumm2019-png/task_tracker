@@ -9,6 +9,12 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
+    {% if user.is_authenticated %}
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class=" position-absolute top-0 end-0 m-2 btn btn-outline-primary">Logout</button>
+    </form> 
+    {% endif %}
 <div class="container mt-4">
     {% block content %}
 
