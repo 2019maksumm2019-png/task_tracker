@@ -1,17 +1,39 @@
 {% extends 'base.html' %}
 
-
 {% block content %}
+<div class="container my-5">
+  <div class="card shadow-lg border-0 rounded-3 p-4">
     {% if task %}
-    <h1>Task {{ task.title }}</h1><p>
+      <h1 class="text-primary mb-4">
+        <i class="bi bi-pencil-square"></i> Edit Task: {{ task.title }}
+      </h1>
     {% else %}
-    <h1>Create Task</h1>
+      <h1 class="text-success mb-4">
+        <i class="bi bi-plus-circle"></i> Create Task
+      </h1>
     {% endif %}
-    <h1>Create Task</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_div }}
-        <button type="submit" class="btn btn-primary">Save</button>
-    </form>
 
+    <form method="post" class="needs-validation" novalidate>
+      {% csrf_token %}
+      {{ form.as_div }}
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-save"></i> Save
+        </button>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">
+          <i class="bi bi-arrow-left"></i> Back
+        </a>
+        {% if task %}
+        <form method="post" action="{% url 'task_delete' task.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}

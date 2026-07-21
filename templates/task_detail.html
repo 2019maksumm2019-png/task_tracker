@@ -1,13 +1,59 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Task {{ task.title }}</h1>
+<div class="container my-5">
+  <div class="card shadow-lg border-0 rounded-3 p-4 mb-4">
+    <h1 class="text-primary">{{ task.title }}</h1>
     <p>
-        Status: {{ task.status }}
-</p>
-    <p>Priority: {{ task.priority }}</p>
-    <p>Deadline: {{ task.deadline }}</p>
+      <span class="badge bg-info">Status: {{ task.status }}</span>
+      <span class="badge bg-warning text-dark">Priority: {{ task.priority }}</span>
+    </p>
+    <p><strong>Deadline:</strong> {{ task.deadline }}</p>
     <p>{{ task.description }}</p>
-    
-    <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit</a>
+
+    <div class="d-flex gap-2 mt-3">
+      <a href="{% url 'task_update' task.pk %}" class="btn btn-outline-primary">
+        <i class="bi bi-pencil-square"></i> Edit
+      </a>
+      <form method="post" action="{% url 'task_delete' task.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger">
+          <i class="bi bi-trash"></i> Delete
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Comments Section -->
+  <div class="comments my-4">
+    <h2 class="mb-3 text-secondary">💬 Comments</h2>
+    {% for comment in task.comments.all %}
+    <div class="card mb-3 border-0 shadow-sm rounded-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-primary">{{ comment.author.username }}</h5>
+        <p class="card-text">{{ comment.content }}</p>
+        <p class="card-text">
+          <small class="text-muted"><i class="bi bi-clock"></i> {{ comment.created_at }}</small>
+        </p>
+        <!-- Кнопка Delete для коментаря -->
+        <a href="{% url 'comment_delete' comment.pk %}" class="btn btn-outline-danger btn-sm">
+          <i class="bi bi-trash"></i> Delete
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted fst-italic">No comments yet.</p>
+    {% endfor %}
+
+    <!-- Add Comment Form -->
+    <h3 class="mt-4">➕ Add a comment</h3>
+    <form method="POST" class="mt-2">
+      {% csrf_token %}
+      <textarea required name="content" class="form-control mb-2 shadow-sm" placeholder="Write your comment..."></textarea>
+      <button type="submit" class="btn btn-success">
+        <i class="bi bi-send"></i> Submit
+      </button>
+    </form>
+  </div>
+</div>
 {% endblock %}

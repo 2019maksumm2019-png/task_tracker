@@ -1,11 +1,34 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1>Task List</h1>
-<a href="{% url 'task_create' %}" class="btn btn-primary mb-3">Create New Task</a>
-<div class="list-group">
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">📋 Task List</h1>
+    <a href="{% url 'task_create' %}" class="btn btn-success">
+      <i class="bi bi-plus-circle"></i> Create New Task
+    </a>
+  </div>
+
+  <div class="row">
     {% for task in tasks %}
-    <a href="{% url 'task_detail' task.pk %}" class="list-group-item list-group-item-action">{{ task.title }}</a>
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card shadow-sm border-0 rounded-3 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-dark">{{ task.title }}</h5>
+          <p>
+            <span class="badge bg-info me-2">Status: {{ task.status }}</span>
+            <span class="badge bg-warning text-dark">Priority: {{ task.priority }}</span>
+          </p>
+          <p><small class="text-muted">Deadline: {{ task.deadline }}</small></p>
+          <a href="{% url 'task_detail' task.pk %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-eye"></i> View
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted fst-italic">No tasks available.</p>
     {% endfor %}
+  </div>
 </div>
 {% endblock %}

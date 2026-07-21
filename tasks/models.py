@@ -20,6 +20,7 @@ class Task(models.Model):
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE, related_name='tasks')
     deadline = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    executors = models.ManyToManyField('auth.User', related_name='assigned_tasks', blank=True)
     
     def __str__(self):
         return self.title

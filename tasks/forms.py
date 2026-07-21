@@ -13,7 +13,7 @@ class TaskForm(forms.ModelForm):
             field.widget.attrs['placeholder'] = field.label
     class Meta:
         model = Task
-        fields = ['title', 'description', 'status', 'priority', 'deadline']
+        fields = ['title', 'description', 'status', 'priority', 'deadline', 'executors']
 
 class RegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True)
